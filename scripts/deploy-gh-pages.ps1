@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = (git rev-parse --show-toplevel).Trim()
+$remoteUrl = (git -C $repoRoot remote get-url origin).Trim()
 $distPath = Join-Path $repoRoot 'dist'
 
 if (-not (Test-Path $distPath)) {
@@ -10,10 +11,10 @@ if (-not (Test-Path $distPath)) {
 $worktreePath = Join-Path ([System.IO.Path]::GetTempPath()) ("js-dungeon-gh-pages-" + [System.Guid]::NewGuid())
 
 try {
-  git clone --branch gh-pages --single-branch origin $worktreePath
+  git clone --branch gh-pages --single-branch $remoteUrl $worktreePath
 }
 catch {
-  git clone --no-checkout origin $worktreePath
+  git clone --no-checkout $remoteUrl $worktreePath
   Push-Location $worktreePath
   try {
     git checkout --orphan gh-pages
