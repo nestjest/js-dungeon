@@ -1,5 +1,8 @@
 # JS Dungeon: Побег из Callback Hell
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/67bfdfec-ab0c-41bd-8c52-39537cded4ec" />
+
+
 Темная пиксельная командная игра для повторения JavaScript через квест. Команды проходят комнаты подземелья, решают задания по JS, получают очки и в конце видят итоговый результат.
 
 ## Что внутри
@@ -16,6 +19,9 @@
 
 ## Темы комнат
 
+<img width="1054" height="649" alt="image" src="https://github.com/user-attachments/assets/a60b5ca5-8e7f-4f4f-a001-b3489babe558" />
+
+
 1. Переменные: `let`, `const`, `typeof`
 2. Функции: `return`, параметры, вызов функции
 3. Массивы: `filter`, `map`, `includes`
@@ -26,6 +32,9 @@
 
 ## Роли в команде
 
+<img width="357" height="402" alt="image" src="https://github.com/user-attachments/assets/c46f779a-de91-4e63-8131-9f76c18783dc" />
+
+
 - `Coder` пишет код.
 - `Debugger` ищет ошибки.
 - `Speaker` объясняет решение.
@@ -34,6 +43,9 @@
 Роли можно менять после каждой комнаты.
 
 ## Система очков
+
+
+
 
 | Действие | Очки |
 |---|---:|
@@ -44,6 +56,9 @@
 | Подсказка преподавателя | -3 |
 
 ## Бой со скелетом
+
+<img width="677" height="602" alt="image" src="https://github.com/user-attachments/assets/dd6d407d-5292-446f-99d6-1679941bb619" />
+
 
 Если команда отправляет неправильный ответ, игра блокирует возврат к комнате и открывает модалку боя. В ней появляется очень короткое дополнительное задание по теме текущей комнаты.
 
