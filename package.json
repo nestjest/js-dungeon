@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "deploy": "npm run build && powershell -ExecutionPolicy Bypass -File scripts/deploy-gh-pages.ps1",
     "lint": "eslint .",
     "preview": "vite preview"
   },
