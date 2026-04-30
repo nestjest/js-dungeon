@@ -10,14 +10,20 @@ if (-not (Test-Path $distPath)) {
 
 $worktreePath = Join-Path ([System.IO.Path]::GetTempPath()) ("js-dungeon-gh-pages-" + [System.Guid]::NewGuid())
 
-try {
-  git clone --branch gh-pages --single-branch $remoteUrl $worktreePath
-}
-catch {
+git clone --branch gh-pages --single-branch $remoteUrl $worktreePath
+if ($LASTEXITCODE -ne 0) {
+  Remove-Item -Path $worktreePath -Recurse -Force -ErrorAction SilentlyContinue
   git clone --no-checkout $remoteUrl $worktreePath
+  if ($LASTEXITCODE -ne 0) {
+    throw 'Unable to clone repository for deployment.'
+  }
+
   Push-Location $worktreePath
   try {
     git checkout --orphan gh-pages
+    if ($LASTEXITCODE -ne 0) {
+      throw 'Unable to create gh-pages branch.'
+    }
   }
   finally {
     Pop-Location
